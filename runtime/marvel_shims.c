@@ -255,6 +255,14 @@ SHIM(AVIStreamRelease) { RET(0, 1); }
 
 static const ShimDef defs[] = {
 #define S(d, n) {d, #n, shim_##n},
+/* GOG ships GalaxyWrp.dll, a wrapper that exports the same 11 steam_api
+ * symbols the GOG exe imports (SteamAPI_Init, the Steam* iface getters, ...).
+ * Route them to the same shims so a DRM-free GOG install runs without Steam. */
+#define G(n) {"GalaxyWrp.dll", #n, shim_##n},
+    G(SteamAPI_RestartAppIfNecessary) G(SteamAPI_Init) G(SteamAPI_Shutdown) G(SteamAPI_RunCallbacks)
+    G(SteamAPI_RegisterCallback) G(SteamAPI_UnregisterCallback) G(SteamUser) G(SteamApps)
+    G(SteamUtils) G(SteamUserStats) G(SteamRemoteStorage) G(SteamFriends) G(SteamAPI_IsSteamRunning)
+#undef G
     S("steam_api.dll", SteamAPI_RestartAppIfNecessary) S("steam_api.dll", SteamAPI_Init)
     S("steam_api.dll", SteamAPI_Shutdown) S("steam_api.dll", SteamAPI_RunCallbacks)
     S("steam_api.dll", SteamAPI_RegisterCallback) S("steam_api.dll", SteamAPI_UnregisterCallback)
