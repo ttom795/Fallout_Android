@@ -34,6 +34,8 @@ Youtube link below:
 
 `-Pgame=falloutnv` builds `com.tj.fallout`.
 
+**Linux desktop (x86_64 or aarch64):** after steps 1 to 3, `GAME="-DGAME_FALLOUTNV -DGAME_FALLOUT3" desktop/build.sh` builds `build/lb`, and `desktop/run.sh /path/to/FalloutNV /path/to/save` runs it against the game folder (with `d3dx9_38.dll` copied into it). The build needs clang, cmake, ninja, make, the SDL2 and Vulkan headers. Settings and saves go in the save folder.
+
 The app checks the exe's SHA-1. It accepts the Steam `FalloutNV.exe` 1.4.0.525 (`d068f394521a67c6e74fe572f59bd1be71e855f3`) and the same exe with the wrapper removed (`6c5dcb6173c8509272f83bacfb5b11b664e00012`). A DRM-free exe from another store only works if `gen/` was recompiled from that exe. Add its SHA-1 to `sha` for `falloutnv` in `android/app/build.gradle`. Similar steps for Fallout 3, though it only accepts 1.7.0.4 from Steam for building.
 
 ## Known gaps
@@ -59,7 +61,7 @@ Everything comes from your own PC install of *Fallout: New Vegas*.
 || Data (all .esm, .esp and .bsa files, Music, Video)
 || Fallout_default.ini
 
-If you don't have `d3dx9_38.dll`, it's in the DirectX June 2010 redistributable (`Mar2008_d3dx9_38_x86.cab`) or `C:/Windows/SysWOW64`.
+If you don't have `d3dx9_38.dll`, it's in the DirectX June 2010 redistributable (`JUN2008_d3dx9_38_x86.cab`) or `C:/Windows/SysWOW64`.
 
 ## Installing
 

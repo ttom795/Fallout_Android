@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds the Oblivion desktop test binary (build/lb) on Linux or WSL2.
+# Builds the desktop test binary (build/lb) on Linux or WSL2, x86_64 or aarch64.
+# GAME: the game defines, Oblivion by default. New Vegas: GAME="-DGAME_FALLOUTNV -DGAME_FALLOUT3".
 # Needs: clang cmake ninja-build make libsdl2-dev libvulkan-dev (+ mesa-vulkan-drivers to run).
 # JOBS: parallel compiles (each generated file needs ~1-2 GB of RAM).
 set -e
