@@ -102,8 +102,8 @@ static uint32_t load_pe(const char *path, uint32_t want_base, const char *modnam
     if (!strcmp(modname, GAME_EXE) && (f = fopen("Oblivion_unpacked.exe", "rb"))) LOG("using Oblivion_unpacked.exe");
 #endif
     if (!f) f = fopen(path, "rb");
-    if (!f) {  /* DirectX DLLs may sit in redist/, any case */
-        static const char *const k_dirs[] = {"redist/", "Redist/", "REDIST/", NULL};
+    if (!f) {  /* DirectX DLLs may sit in redist/ or dlls/ (GOG), any case */
+        static const char *const k_dirs[] = {"redist/", "Redist/", "REDIST/", "dlls/", "Dlls/", "DLLS/", NULL};
         char alt[512];
         for (int i = 0; !f && k_dirs[i]; i++) {
             snprintf(alt, sizeof alt, "%s%s", k_dirs[i], path);
@@ -114,8 +114,8 @@ static uint32_t load_pe(const char *path, uint32_t want_base, const char *modnam
             }
         }
     }
-    if (!f) {  /* any case, in the game folder or redist/ (e.g. d3dcompiler_42.dll) */
-        static const char *const k_ci[] = {".", "redist", "Redist", "REDIST", NULL};
+    if (!f) {  /* any case, in the game folder, redist/ or dlls/ (e.g. d3dcompiler_42.dll) */
+        static const char *const k_ci[] = {".", "redist", "Redist", "REDIST", "dlls", "Dlls", "DLLS", NULL};
         for (int i = 0; !f && k_ci[i]; i++) {
             DIR *d = opendir(k_ci[i]);
             struct dirent *e;
@@ -393,7 +393,7 @@ void rt_altstack(void) {}
 
 /* Fails with a message naming exactly what is missing from the game folder. */
 static int file_present(const char *name) {
-    static const char *const k_dirs[] = {"", "redist/", "Redist/", "REDIST/", NULL};
+    static const char *const k_dirs[] = {"", "redist/", "Redist/", "REDIST/", "dlls/", "Dlls/", "DLLS/", NULL};
     char lower[256];
     snprintf(lower, sizeof lower, "%s", name);
     for (char *q = lower; *q; q++) *q = (char)tolower((unsigned char)*q);
@@ -525,7 +525,7 @@ static void check_game_dir(void) {
         strncat(missing, "GAME*.DAT", sizeof missing - strlen(missing) - 1);
     }
     if (missing[0])
-        rt_fatal("missing from %s: %s (the DLLs may also sit in a redist subfolder)", g_game_dir, missing);
+        rt_fatal("missing from %s: %s (the DLLs may also sit in a redist or dlls subfolder)", g_game_dir, missing);
 }
 
 int main(int argc, char **argv) {
